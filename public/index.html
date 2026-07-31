@@ -11,7 +11,7 @@
 </head>
 <body>
 
-<!-- ambient star field -->
+<!-- ambient star field + falling petals live here -->
 <div class="star-field" aria-hidden="true">
   <svg class="khatam" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
     <g class="khatam-spin">
@@ -19,13 +19,22 @@
     </g>
   </svg>
 </div>
+<div class="petal-field" id="petal-field" aria-hidden="true"></div>
 
 <header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 
     <div class="arch">
       <svg class="arch-svg" viewBox="0 0 340 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="archGlow" cx="50%" cy="15%" r="70%">
+            <stop offset="0%" stop-color="#e9d4a0" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#e9d4a0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle class="arch-pulse" cx="170" cy="80" r="120" fill="url(#archGlow)" />
         <path class="arch-outer" d="M20 460 V180 C20 80 90 20 170 20 C250 20 320 80 320 180 V460" />
         <path class="arch-inner" d="M45 460 V185 C45 100 100 45 170 45 C240 45 295 100 295 185 V460" />
         <path class="arch-tick" d="M170 20 V45" />
@@ -35,9 +44,9 @@
         <p class="eyebrow">With love and gratitude to Allah, we invite you to celebrate</p>
 
         <h1 class="couple-names">
-          <span class="name">Nisha Fathima</span>
+          <span class="name shimmer">Nisha Fathima</span>
           <span class="ampersand" aria-hidden="true">&amp;</span>
-          <span class="name">Sinan Muhammad</span>
+          <span class="name shimmer">Muhammad Sinan</span>
         </h1>
 
         <p class="nikah-label">Our Nikah &amp; Walima</p>
@@ -63,7 +72,7 @@
 
 <main>
 
-  <section class="verse-section">
+  <section class="verse-section" data-reveal>
     <div class="ornament-corner tl" aria-hidden="true"></div>
     <div class="ornament-corner tr" aria-hidden="true"></div>
     <div class="ornament-corner bl" aria-hidden="true"></div>
@@ -76,12 +85,12 @@
   </section>
 
   <section id="details" class="details-section">
-    <p class="section-eyebrow">Join us on this blessed day</p>
-    <h2 class="section-title">The Celebration</h2>
+    <p class="section-eyebrow" data-reveal>Join us on this blessed day</p>
+    <h2 class="section-title" data-reveal>The Celebration</h2>
 
     <div class="details-grid">
 
-      <article class="detail-card">
+      <article class="detail-card" data-reveal data-tilt>
         <svg class="detail-icon" viewBox="0 0 48 48" aria-hidden="true">
           <rect x="8" y="12" width="32" height="28" rx="2"/>
           <line x1="8" y1="20" x2="40" y2="20"/>
@@ -93,7 +102,7 @@
         <p class="detail-sub">Hijri corresponds to Dhul Qa'dah, 1453</p>
       </article>
 
-      <article class="detail-card">
+      <article class="detail-card" data-reveal data-tilt>
         <svg class="detail-icon" viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="20" r="9"/>
           <path d="M24 44c8-10 14-17 14-24"/>
@@ -105,7 +114,7 @@
         <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Grace+International" target="_blank" rel="noopener">View location</a>
       </article>
 
-      <article class="detail-card">
+      <article class="detail-card" data-reveal data-tilt>
         <svg class="detail-icon" viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="16"/>
           <line x1="24" y1="24" x2="24" y2="14"/>
@@ -118,7 +127,7 @@
 
     </div>
 
-    <div class="countdown" id="countdown" aria-live="polite">
+    <div class="countdown" id="countdown" data-reveal aria-live="polite">
       <div class="cd-unit"><span class="cd-value" id="cd-days">00</span><span class="cd-label">Days</span></div>
       <div class="cd-unit"><span class="cd-value" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
       <div class="cd-unit"><span class="cd-value" id="cd-mins">00</span><span class="cd-label">Minutes</span></div>
@@ -127,11 +136,11 @@
   </section>
 
   <section class="rsvp-section" id="rsvp">
-    <p class="section-eyebrow">Kindly respond</p>
-    <h2 class="section-title">RSVP</h2>
-    <p class="rsvp-note">We would be honoured by your presence. Please let us know by the 1st of March, 2032.</p>
+    <p class="section-eyebrow" data-reveal>Kindly respond</p>
+    <h2 class="section-title" data-reveal>RSVP</h2>
+    <p class="rsvp-note" data-reveal>We would be honoured by your presence. Please let us know by the 1st of March, 2032.</p>
 
-    <form id="rsvp-form" class="rsvp-form">
+    <form id="rsvp-form" class="rsvp-form" data-reveal>
       <label>
         <span>Full name</span>
         <input type="text" name="name" required placeholder="Your name">
@@ -159,12 +168,12 @@
         <textarea name="message" rows="3" placeholder="Your dua and wishes..."></textarea>
       </label>
 
-      <button type="submit" class="submit-btn">Send RSVP</button>
+      <button type="submit" class="submit-btn"><span>Send RSVP</span></button>
       <p class="form-status" id="form-status" role="status"></p>
     </form>
   </section>
 
-  <section class="closing-section">
+  <section class="closing-section" data-reveal>
     <div class="monogram">ن &amp; س</div>
     <p class="closing-dua">"May Allah bless this union and grant you both a life filled with love, mercy, and barakah."</p>
     <p class="closing-names">Nisha Fathima &amp; Sinan Muhammad</p>

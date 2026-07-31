@@ -1,7 +1,7 @@
 /* ============================================================
    Nisha Fathima & Sinan Muhammad — Wedding Invitation
    Palette: Emerald #0B3D2E, Gold #C6A052 / #E9D4A0, Ivory #FBF6EC,
-            Wine #6B1E2A, Charcoal text #2A2118
+            Wine #6B1E2A, Rose-gold #D98B6B (new accent), Charcoal #2A2118
    Type: Amiri (Arabic + display), Cormorant Garamond (body/elegant),
          Poppins (utility/labels)
    ============================================================ */
@@ -9,8 +9,11 @@
 :root {
   --emerald: #0b3d2e;
   --emerald-deep: #072922;
+  --emerald-bright: #0f5b41;
   --gold: #c6a052;
   --gold-light: #e9d4a0;
+  --gold-bright: #f0c869;
+  --rose: #d98b6b;
   --ivory: #fbf6ec;
   --wine: #6b1e2a;
   --ink: #241d16;
@@ -30,7 +33,9 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
+  .petal-field { display: none !important; }
 }
 
 html { scroll-behavior: smooth; }
@@ -43,8 +48,9 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 15% 8%, rgba(198,160,82,0.10), transparent 40%),
-    radial-gradient(circle at 85% 92%, rgba(11,61,46,0.08), transparent 45%);
+    radial-gradient(circle at 15% 8%, rgba(198,160,82,0.12), transparent 40%),
+    radial-gradient(circle at 85% 92%, rgba(11,61,46,0.10), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(217,139,107,0.05), transparent 60%);
 }
 
 a { color: inherit; }
@@ -63,7 +69,7 @@ a { color: inherit; }
   right: -8%;
   width: 340px;
   height: 340px;
-  opacity: 0.06;
+  opacity: 0.07;
 }
 .khatam polygon {
   fill: var(--emerald);
@@ -77,6 +83,39 @@ a { color: inherit; }
   to { transform: rotate(360deg); }
 }
 
+/* ---------------- falling petals ---------------- */
+.petal-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -5%;
+  width: 10px;
+  height: 10px;
+  border-radius: 60% 0 60% 0;
+  opacity: 0.75;
+  will-change: transform, opacity;
+  animation-name: petal-fall, petal-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+.petal.gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); }
+.petal.wine { background: linear-gradient(135deg, var(--rose), var(--wine)); }
+.petal.emerald { background: linear-gradient(135deg, var(--emerald-bright), var(--emerald)); }
+
+@keyframes petal-fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to   { transform: translateY(110vh) rotate(360deg); }
+}
+@keyframes petal-sway {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 40px; }
+}
+
 /* ---------------- hero ---------------- */
 .hero {
   position: relative;
@@ -86,6 +125,20 @@ a { color: inherit; }
   justify-content: center;
   padding: 3rem 1.25rem 2.5rem;
   z-index: 1;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(600px circle at 50% 20%, rgba(198,160,82,0.16), transparent 60%);
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 .hero-inner {
@@ -130,6 +183,14 @@ a { color: inherit; }
   opacity: 0.3;
 }
 .arch-tick { stroke: var(--gold); stroke-width: 1; opacity: 0.5; }
+.arch-pulse {
+  animation: arch-pulse 4.5s ease-in-out infinite;
+  transform-origin: 170px 80px;
+}
+@keyframes arch-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
 
 .arch-content {
   position: absolute;
@@ -172,6 +233,26 @@ a { color: inherit; }
   color: var(--gold);
 }
 
+.shimmer {
+  background: linear-gradient(100deg,
+    var(--emerald) 30%,
+    var(--gold-bright) 45%,
+    var(--rose) 50%,
+    var(--gold-bright) 55%,
+    var(--emerald) 70%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 5s ease-in-out infinite;
+  animation-delay: 1.6s;
+}
+@keyframes shimmer-sweep {
+  0% { background-position: 100% 0; }
+  45% { background-position: 0% 0; }
+  100% { background-position: 0% 0; }
+}
+
 .nikah-label {
   font-family: var(--font-utility);
   font-size: 0.7rem;
@@ -192,6 +273,10 @@ a { color: inherit; }
   padding: 0.5rem 1.1rem;
   opacity: 0;
   animation: fadeUp 1s ease-out 0.75s forwards;
+  transition: box-shadow 0.4s ease;
+}
+.date-chip:hover {
+  box-shadow: 0 0 0 1px var(--gold-light);
 }
 .date-day {
   font-family: var(--font-display);
@@ -239,7 +324,9 @@ a { color: inherit; }
   text-decoration: none;
   opacity: 0;
   animation: fadeUp 1s ease-out 1.1s forwards;
+  transition: color 0.3s ease;
 }
+.scroll-cue:hover { color: var(--wine); }
 .scroll-cue span {
   width: 1px;
   height: 34px;
@@ -259,6 +346,20 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
+/* ---------------- scroll reveal ---------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+[data-reveal].in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.details-grid [data-reveal]:nth-child(1) { transition-delay: 0s; }
+.details-grid [data-reveal]:nth-child(2) { transition-delay: 0.12s; }
+.details-grid [data-reveal]:nth-child(3) { transition-delay: 0.24s; }
+
 /* ---------------- verse section ---------------- */
 .verse-section {
   position: relative;
@@ -274,7 +375,9 @@ textarea:focus-visible {
   height: 46px;
   border: 1px solid var(--gold);
   opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
+.verse-section:hover .ornament-corner { opacity: 0.9; }
 .ornament-corner.tl { top: 1.4rem; left: 1.4rem; border-right: none; border-bottom: none; }
 .ornament-corner.tr { top: 1.4rem; right: 1.4rem; border-left: none; border-bottom: none; }
 .ornament-corner.bl { bottom: 1.4rem; left: 1.4rem; border-right: none; border-top: none; }
@@ -340,6 +443,13 @@ textarea:focus-visible {
   border: 1px solid rgba(198,160,82,0.35);
   padding: 2.2rem 1.5rem;
   position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.detail-card:hover {
+  box-shadow: 0 18px 40px -18px rgba(11,61,46,0.35);
+  border-color: rgba(198,160,82,0.7);
 }
 .detail-card::before {
   content: "";
@@ -355,6 +465,11 @@ textarea:focus-visible {
   stroke: var(--emerald);
   stroke-width: 1.4;
   margin-bottom: 0.9rem;
+  transition: stroke 0.3s ease, transform 0.3s ease;
+}
+.detail-card:hover .detail-icon {
+  stroke: var(--wine);
+  transform: scale(1.08) translateZ(20px);
 }
 .detail-card h3 {
   font-family: var(--font-utility);
@@ -386,7 +501,9 @@ textarea:focus-visible {
   text-decoration: none;
   border-bottom: 1px solid var(--gold);
   padding-bottom: 2px;
+  transition: color 0.3s ease, border-color 0.3s ease;
 }
+.map-link:hover { color: var(--wine); border-color: var(--wine); }
 
 .countdown {
   display: flex;
@@ -405,6 +522,16 @@ textarea:focus-visible {
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   color: var(--emerald);
   font-weight: 700;
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(.2,.9,.3,1.3), opacity 0.35s ease;
+}
+.cd-value.tick {
+  animation: cd-flip 0.45s ease;
+}
+@keyframes cd-flip {
+  0% { transform: translateY(-10px) scale(0.85); opacity: 0.3; }
+  60% { transform: translateY(2px) scale(1.05); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 .cd-label {
   font-family: var(--font-utility);
@@ -417,12 +544,13 @@ textarea:focus-visible {
 
 /* ---------------- RSVP ---------------- */
 .rsvp-section {
-  background: var(--emerald);
+  background: linear-gradient(160deg, var(--emerald) 0%, var(--emerald-deep) 100%);
   color: var(--ivory);
   padding: 5rem 1.5rem;
   text-align: center;
   position: relative;
   z-index: 1;
+  overflow: hidden;
 }
 .rsvp-section .section-eyebrow { color: var(--gold-light); }
 .rsvp-section .section-title { color: var(--ivory); margin-bottom: 0.6rem; }
@@ -462,6 +590,12 @@ textarea:focus-visible {
   font-family: var(--font-body);
   font-size: 1rem;
   border-radius: 2px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.rsvp-form input:focus,
+.rsvp-form textarea:focus {
+  border-color: var(--gold-bright);
+  background: rgba(251,246,236,0.1);
 }
 .rsvp-form input::placeholder,
 .rsvp-form textarea::placeholder { color: rgba(251,246,236,0.4); }
@@ -498,7 +632,10 @@ textarea:focus-visible {
 
 .submit-btn {
   margin-top: 0.6rem;
-  background: var(--gold);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--gold), var(--gold-bright), var(--rose), var(--gold));
+  background-size: 260% 100%;
   color: var(--emerald-deep);
   border: none;
   padding: 0.9rem 1.5rem;
@@ -507,11 +644,15 @@ textarea:focus-visible {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.15s ease;
+  transition: background-position 0.6s ease, transform 0.15s ease, box-shadow 0.3s ease;
 }
-.submit-btn:hover { background: var(--gold-light); }
+.submit-btn:hover {
+  background-position: 100% 0;
+  box-shadow: 0 10px 26px -10px rgba(198,160,82,0.7);
+}
 .submit-btn:active { transform: scale(0.98); }
 .submit-btn:disabled { opacity: 0.6; cursor: default; }
+.submit-btn span { position: relative; z-index: 1; }
 
 .form-status {
   font-family: var(--font-utility);
@@ -534,6 +675,11 @@ textarea:focus-visible {
   font-size: 2.6rem;
   color: var(--gold);
   margin-bottom: 1.2rem;
+  animation: monogram-glow 3.5s ease-in-out infinite;
+}
+@keyframes monogram-glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(198,160,82,0); }
+  50% { text-shadow: 0 0 18px rgba(198,160,82,0.5); }
 }
 .closing-dua {
   font-family: var(--font-body);
@@ -574,4 +720,5 @@ textarea:focus-visible {
 @media (max-width: 480px) {
   .arch-content { inset: 12% 6% 8%; }
   .details-grid { gap: 1.1rem; }
+  .detail-card:hover { transform: none !important; }
 }
